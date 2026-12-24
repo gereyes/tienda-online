@@ -27,7 +27,66 @@ docs/                      Diagramas
 
 ## Modelo de datos
 
-![Modelo de datos](docs/modelo-de-datos.png)
+```mermaid
+erDiagram
+    Usuarios ||--o| Clientes : "tiene"
+    Clientes ||--o{ Compras : "realiza"
+    Compras ||--|{ ComprasDetalle : "contiene"
+    Articulos ||--o{ ArticulosTiendas : "disponible en"
+    Tiendas ||--o{ ArticulosTiendas : "maneja"
+    ArticulosTiendas ||--o{ ComprasDetalle : "se vende en"
+
+    Usuarios {
+        int Id PK
+        nvarchar Email UK
+        nvarchar PasswordHash
+        nvarchar Rol "Admin o Cliente"
+        bit Activo
+    }
+    Clientes {
+        int Id PK
+        int UsuarioId FK, UK
+        nvarchar Nombre
+        nvarchar Apellidos
+        nvarchar Direccion
+    }
+    Tiendas {
+        int Id PK
+        nvarchar Sucursal
+        nvarchar Direccion
+        bit Activo
+    }
+    Articulos {
+        int Id PK
+        nvarchar Codigo UK
+        nvarchar Nombre
+        nvarchar Descripcion
+        decimal Precio
+        nvarchar ImagenUrl
+        bit Activo
+    }
+    ArticulosTiendas {
+        int ArticuloId PK, FK
+        int TiendaId PK, FK
+        datetime2 Fecha
+        int Stock
+    }
+    Compras {
+        int Id PK
+        int ClienteId FK
+        datetime2 Fecha
+    }
+    ComprasDetalle {
+        int Id PK
+        int CompraId FK
+        int ArticuloId FK
+        int TiendaId FK
+        int Cantidad
+        decimal PrecioUnitario
+    }
+```
+
+En `ComprasDetalle`, la combinación `CompraId`, `ArticuloId` y `TiendaId` no se puede repetir.
 
 ## Requisitos
 

@@ -1,3 +1,4 @@
+using TiendaOnline.Business.Clientes;
 using TiendaOnline.Entities;
 
 namespace TiendaOnline.Business.Auth;
@@ -9,19 +10,7 @@ public class AuthService(
 {
     public async Task<SesionResponse?> RegistrarClienteAsync(RegistroRequest request, CancellationToken cancellationToken)
     {
-        var usuario = new Usuario
-        {
-            Email = NormalizarEmail(request.Email),
-            PasswordHash = passwordHasher.Hashear(request.Password),
-            // El registro público siempre crea clientes, nunca administradores.
-            Rol = RolUsuario.Cliente,
-            Cliente = new Cliente
-            {
-                Nombre = request.Nombre.Trim(),
-                Apellidos = request.Apellidos.Trim(),
-                Direccion = request.Direccion.Trim()
-            }
-        };
+        var usuario = CuentaDeCliente.Crear(request, passwordHasher);
 
         var agregado = await repository.AgregarAsync(usuario, cancellationToken);
         if (!agregado)
@@ -34,7 +23,7 @@ public class AuthService(
 
     public async Task<SesionResponse?> LoginAsync(LoginRequest request, CancellationToken cancellationToken)
     {
-        var usuario = await repository.BuscarPorEmailAsync(NormalizarEmail(request.Email), cancellationToken);
+        var usuario = await repository.BuscarPorEmailAsync(Correo.Normalizar(request.Email), cancellationToken);
         if (usuario is null || !usuario.Activo)
         {
             return null;
@@ -57,7 +46,7 @@ public class AuthService(
 
         var admin = new Usuario
         {
-            Email = NormalizarEmail(email),
+            Email = Correo.Normalizar(email),
             PasswordHash = passwordHasher.Hashear(password),
             Rol = RolUsuario.Admin
         };
@@ -73,10 +62,5 @@ public class AuthService(
     {
         var token = tokenService.Generar(usuario);
         return new SesionResponse(token.Valor, token.ExpiraEn, usuario.Email, usuario.Rol.ToString());
-    }
-
-    private static string NormalizarEmail(string email)
-    {
-        return email.Trim().ToLowerInvariant();
     }
 }

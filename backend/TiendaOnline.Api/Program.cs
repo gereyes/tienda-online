@@ -1,7 +1,10 @@
 using Microsoft.EntityFrameworkCore;
 using TiendaOnline.Api.Documentacion;
+using TiendaOnline.Api.Imagenes;
 using TiendaOnline.Api.Seguridad;
+using TiendaOnline.Business.Articulos;
 using TiendaOnline.Business.Auth;
+using TiendaOnline.Business.Clientes;
 using TiendaOnline.Business.Tiendas;
 using TiendaOnline.Data;
 using TiendaOnline.Data.Repositories;
@@ -17,6 +20,11 @@ builder.Services.AddScoped<IUsuarioRepository, UsuarioRepository>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<ITiendaRepository, TiendaRepository>();
 builder.Services.AddScoped<ITiendaService, TiendaService>();
+builder.Services.AddScoped<IArticuloRepository, ArticuloRepository>();
+builder.Services.AddScoped<IArticuloService, ArticuloService>();
+builder.Services.AddScoped<IClienteRepository, ClienteRepository>();
+builder.Services.AddScoped<IClienteService, ClienteService>();
+builder.Services.AddSingleton<IAlmacenDeImagenes, AlmacenDeImagenesEnDisco>();
 
 builder.Services.AddSeguridad(builder.Configuration);
 builder.Services.AddControllers();
@@ -33,6 +41,7 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseImagenes();
 app.UseRateLimiter();
 app.UseAuthentication();
 app.UseAuthorization();

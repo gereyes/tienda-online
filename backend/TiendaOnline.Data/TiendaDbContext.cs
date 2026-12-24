@@ -13,6 +13,11 @@ public class TiendaDbContext(DbContextOptions<TiendaDbContext> options) : DbCont
     public DbSet<Compra> Compras { get; set; }
     public DbSet<CompraDetalle> ComprasDetalle { get; set; }
 
+    protected override void ConfigureConventions(ModelConfigurationBuilder configurationBuilder)
+    {
+        configurationBuilder.Properties<DateTime>().HaveConversion<FechaUtcConverter>();
+    }
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(TiendaDbContext).Assembly);

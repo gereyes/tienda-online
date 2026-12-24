@@ -1,13 +1,17 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using TiendaOnline.Business.Tiendas;
+using TiendaOnline.Entities;
 
 namespace TiendaOnline.Api.Controllers;
 
 [ApiController]
 [Route("api/tiendas")]
+[Authorize(Roles = nameof(RolUsuario.Admin))]
 public class TiendasController(ITiendaService service) : ControllerBase
 {
     [HttpGet]
+    [AllowAnonymous]
     public async Task<ActionResult<IReadOnlyList<TiendaResponse>>> Listar(CancellationToken cancellationToken)
     {
         var tiendas = await service.ListarAsync(cancellationToken);
@@ -15,6 +19,7 @@ public class TiendasController(ITiendaService service) : ControllerBase
     }
 
     [HttpGet("{id:int}")]
+    [AllowAnonymous]
     public async Task<ActionResult<TiendaResponse>> Obtener(int id, CancellationToken cancellationToken)
     {
         var tienda = await service.ObtenerAsync(id, cancellationToken);

@@ -1,4 +1,7 @@
 using Microsoft.EntityFrameworkCore;
+using TiendaOnline.Api.Documentacion;
+using TiendaOnline.Api.Seguridad;
+using TiendaOnline.Business.Auth;
 using TiendaOnline.Business.Tiendas;
 using TiendaOnline.Data;
 using TiendaOnline.Data.Repositories;
@@ -9,20 +12,44 @@ var connectionString = builder.Configuration.GetConnectionString("TiendaOnline")
     ?? throw new InvalidOperationException("Falta la cadena de conexión 'TiendaOnline'.");
 
 builder.Services.AddDbContext<TiendaDbContext>(options => options.UseSqlServer(connectionString));
+
+builder.Services.AddScoped<IUsuarioRepository, UsuarioRepository>();
+builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<ITiendaRepository, TiendaRepository>();
 builder.Services.AddScoped<ITiendaService, TiendaService>();
+
+builder.Services.AddSeguridad(builder.Configuration);
 builder.Services.AddControllers();
-builder.Services.AddOpenApi();
+builder.Services.AddOpenApi(options => options.AddDocumentTransformer<BearerSecurityTransformer>());
 
 var app = builder.Build();
 
+await CrearAdminInicialAsync(app);
+
 if (app.Environment.IsDevelopment())
 {
-    app.MapOpenApi();
+    app.MapOpenApi().AllowAnonymous();
+    app.UseSwaggerUI(options => options.SwaggerEndpoint("/openapi/v1.json", "Tienda Online"));
 }
 
 app.UseHttpsRedirection();
+app.UseRateLimiter();
+app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
 
 app.Run();
+
+static async Task CrearAdminInicialAsync(WebApplication app)
+{
+    var email = app.Configuration["AdminInicial:Email"];
+    var password = app.Configuration["AdminInicial:Password"];
+    if (string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(password))
+    {
+        return;
+    }
+
+    using var scope = app.Services.CreateScope();
+    var authService = scope.ServiceProvider.GetRequiredService<IAuthService>();
+    await authService.CrearAdminInicialAsync(email, password, CancellationToken.None);
+}

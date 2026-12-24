@@ -94,6 +94,22 @@ En `ComprasDetalle`, la combinación `CompraId`, `ArticuloId` y `TiendaId` no se
 - Node.js 22.12 o superior
 - SQL Server
 
+## Configuración inicial
+
+La clave que firma los tokens y los datos del primer administrador se guardan como secretos locales, fuera del repositorio:
+
+```bash
+cd backend
+dotnet tool restore
+dotnet user-secrets set "Jwt:Clave" "un-texto-aleatorio-de-al-menos-32-caracteres" --project TiendaOnline.Api
+dotnet user-secrets set "AdminInicial:Email" "admin@tienda.com" --project TiendaOnline.Api
+dotnet user-secrets set "AdminInicial:Password" "una-contraseña-segura" --project TiendaOnline.Api
+dotnet ef database update --project TiendaOnline.Data --startup-project TiendaOnline.Api
+dotnet run --project TiendaOnline.Api
+```
+
+El administrador se crea la primera vez que arranca la API. En desarrollo, los endpoints se pueden probar en `http://localhost:5000/swagger`.
+
 ## Comandos
 
 ```bash

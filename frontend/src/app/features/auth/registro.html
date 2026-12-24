@@ -1,0 +1,80 @@
+<main class="mx-auto flex min-h-screen max-w-md flex-col justify-center px-4 py-8">
+  <div class="tarjeta p-6">
+    <h1 class="text-xl font-semibold">Crear cuenta</h1>
+    <p class="mt-1 text-sm text-zinc-500">Usaremos tu dirección para tus compras.</p>
+
+    <form class="mt-6 space-y-4" [formGroup]="form" (ngSubmit)="registrar()">
+      <div>
+        <label class="etiqueta" for="nombre">Nombre</label>
+        <input
+          id="nombre"
+          type="text"
+          class="campo"
+          formControlName="nombre"
+          autocomplete="given-name"
+        />
+        <app-error-campo [control]="form.controls.nombre" />
+      </div>
+      <div>
+        <label class="etiqueta" for="apellidos">Apellidos</label>
+        <input
+          id="apellidos"
+          type="text"
+          class="campo"
+          formControlName="apellidos"
+          autocomplete="family-name"
+        />
+        <app-error-campo [control]="form.controls.apellidos" />
+      </div>
+      <div>
+        <label class="etiqueta" for="direccion">Dirección</label>
+        <input
+          id="direccion"
+          type="text"
+          class="campo"
+          formControlName="direccion"
+          autocomplete="street-address"
+        />
+        <app-error-campo [control]="form.controls.direccion" />
+      </div>
+      <div>
+        <label class="etiqueta" for="email">Correo</label>
+        <input
+          id="email"
+          type="email"
+          class="campo"
+          formControlName="email"
+          autocomplete="username"
+        />
+        <app-error-campo [control]="form.controls.email" />
+      </div>
+      <div>
+        <label class="etiqueta" for="password">Contraseña</label>
+        <input
+          id="password"
+          type="password"
+          class="campo"
+          formControlName="password"
+          autocomplete="new-password"
+        />
+        <app-error-campo [control]="form.controls.password" />
+      </div>
+      @if (error()) {
+        <p class="alerta" role="alert">{{ error() }}</p>
+      }
+      <button type="submit" class="btn btn-primario w-full" [disabled]="enviando()">
+        Crear cuenta
+      </button>
+    </form>
+
+    <p class="mt-4 text-center text-sm text-zinc-500">
+      ¿Ya tienes cuenta?
+      <a
+        routerLink="/login"
+        queryParamsHandling="preserve"
+        class="font-medium text-zinc-900 underline"
+        >Inicia sesión</a
+      >
+    </p>
+  </div>
+</main>

@@ -1,0 +1,49 @@
+<div class="tarjeta max-h-[90vh] overflow-y-auto p-6">
+  <h2 id="titulo-modal" class="text-lg font-semibold">Stock de {{ articulo.nombre }}</h2>
+  <p class="mt-1 text-sm text-zinc-500">Escribe cuántas piezas hay en cada tienda.</p>
+
+  @if (error()) {
+    <p class="alerta mt-4" role="alert">{{ error() }}</p>
+  }
+
+  <div class="mt-4 space-y-3">
+    @for (tienda of tiendas(); track tienda.tiendaId) {
+      <div class="flex items-center gap-2">
+        <label class="flex-1 text-sm font-medium" [for]="'stock-' + tienda.tiendaId">{{
+          tienda.sucursal
+        }}</label>
+        <input
+          #stock
+          [id]="'stock-' + tienda.tiendaId"
+          type="number"
+          min="0"
+          class="campo w-24"
+          [value]="tienda.stock ?? ''"
+        />
+        <button
+          type="button"
+          class="btn btn-primario btn-chico"
+          (click)="guardar(tienda.tiendaId, stock.valueAsNumber)"
+        >
+          Guardar
+        </button>
+        <button
+          type="button"
+          class="btn btn-secundario btn-chico"
+          [disabled]="tienda.stock === null"
+          (click)="quitar(tienda.tiendaId)"
+        >
+          Quitar
+        </button>
+      </div>
+    } @empty {
+      <p class="text-sm text-zinc-500">
+        {{ cargando() ? 'Cargando...' : 'Primero crea una tienda.' }}
+      </p>
+    }
+  </div>
+
+  <div class="mt-6 flex justify-end">
+    <button type="button" class="btn btn-secundario" (click)="modal.close()">Cerrar</button>
+  </div>
+</div>

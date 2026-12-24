@@ -5,14 +5,16 @@ namespace TiendaOnline.Data;
 
 public class TiendaDbContext(DbContextOptions<TiendaDbContext> options) : DbContext(options)
 {
-    public DbSet<Usuario> Usuarios => Set<Usuario>();
-    public DbSet<Cliente> Clientes => Set<Cliente>();
-    public DbSet<Tienda> Tiendas => Set<Tienda>();
-    public DbSet<Articulo> Articulos => Set<Articulo>();
-    public DbSet<ArticuloTienda> ArticulosTiendas => Set<ArticuloTienda>();
-    public DbSet<Compra> Compras => Set<Compra>();
-    public DbSet<CompraDetalle> ComprasDetalle => Set<CompraDetalle>();
+    public DbSet<Usuario> Usuarios { get; set; }
+    public DbSet<Cliente> Clientes { get; set; }
+    public DbSet<Tienda> Tiendas { get; set; }
+    public DbSet<Articulo> Articulos { get; set; }
+    public DbSet<ArticuloTienda> ArticulosTiendas { get; set; }
+    public DbSet<Compra> Compras { get; set; }
+    public DbSet<CompraDetalle> ComprasDetalle { get; set; }
 
-    protected override void OnModelCreating(ModelBuilder modelBuilder) =>
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(TiendaDbContext).Assembly);
+    }
 }

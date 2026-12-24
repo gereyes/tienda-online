@@ -1,0 +1,45 @@
+<main class="mx-auto flex min-h-screen max-w-sm flex-col justify-center px-4">
+  <div class="tarjeta p-6">
+    <h1 class="text-xl font-semibold">Iniciar sesión</h1>
+    <p class="mt-1 text-sm text-zinc-500">Escribe tu correo y tu contraseña.</p>
+
+    <form class="mt-6 space-y-4" [formGroup]="form" (ngSubmit)="entrar()">
+      <div>
+        <label class="etiqueta" for="email">Correo</label>
+        <input
+          id="email"
+          type="email"
+          class="campo"
+          formControlName="email"
+          autocomplete="username"
+        />
+        <app-error-campo [control]="form.controls.email" />
+      </div>
+      <div>
+        <label class="etiqueta" for="password">Contraseña</label>
+        <input
+          id="password"
+          type="password"
+          class="campo"
+          formControlName="password"
+          autocomplete="current-password"
+        />
+        <app-error-campo [control]="form.controls.password" />
+      </div>
+      @if (error()) {
+        <p class="alerta" role="alert">{{ error() }}</p>
+      }
+      <button type="submit" class="btn btn-primario w-full" [disabled]="enviando()">Entrar</button>
+    </form>
+
+    <p class="mt-4 text-center text-sm text-zinc-500">
+      ¿No tienes cuenta?
+      <a
+        routerLink="/registro"
+        queryParamsHandling="preserve"
+        class="font-medium text-zinc-900 underline"
+        >Regístrate</a
+      >
+    </p>
+  </div>
+</main>

@@ -1,0 +1,48 @@
+<div class="tarjeta max-h-[90vh] overflow-y-auto p-6">
+  <h2 id="titulo-modal" class="text-lg font-semibold">
+    {{ cliente ? 'Editar cliente' : 'Nuevo cliente' }}
+  </h2>
+
+  <form class="mt-4 space-y-4" [formGroup]="form" (ngSubmit)="guardar()">
+    <div>
+      <label class="etiqueta" for="nombre">Nombre</label>
+      <input id="nombre" type="text" class="campo" formControlName="nombre" />
+      <app-error-campo [control]="form.controls.nombre" />
+    </div>
+    <div>
+      <label class="etiqueta" for="apellidos">Apellidos</label>
+      <input id="apellidos" type="text" class="campo" formControlName="apellidos" />
+      <app-error-campo [control]="form.controls.apellidos" />
+    </div>
+    <div>
+      <label class="etiqueta" for="direccion">Dirección</label>
+      <input id="direccion" type="text" class="campo" formControlName="direccion" />
+      <app-error-campo [control]="form.controls.direccion" />
+    </div>
+    @if (!cliente) {
+      <div>
+        <label class="etiqueta" for="email">Correo</label>
+        <input id="email" type="email" class="campo" formControlName="email" autocomplete="off" />
+        <app-error-campo [control]="form.controls.email" />
+      </div>
+      <div>
+        <label class="etiqueta" for="password">Contraseña</label>
+        <input
+          id="password"
+          type="password"
+          class="campo"
+          formControlName="password"
+          autocomplete="new-password"
+        />
+        <app-error-campo [control]="form.controls.password" />
+      </div>
+    }
+    @if (error()) {
+      <p class="alerta" role="alert">{{ error() }}</p>
+    }
+    <div class="flex justify-end gap-2">
+      <button type="button" class="btn btn-secundario" (click)="modal.close()">Cancelar</button>
+      <button type="submit" class="btn btn-primario" [disabled]="guardando()">Guardar</button>
+    </div>
+  </form>
+</div>

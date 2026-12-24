@@ -1,0 +1,75 @@
+<div class="flex items-center justify-between gap-4">
+  <h1 class="text-2xl font-semibold">Artículos</h1>
+  <button type="button" class="btn btn-primario" (click)="abrirFormulario()">Nuevo artículo</button>
+</div>
+
+<div class="tarjeta mt-6 overflow-x-auto">
+  @if (cargando()) {
+    <p class="p-6 text-sm text-zinc-500">Cargando...</p>
+  } @else if (error()) {
+    <p class="p-6 text-sm text-red-700">{{ error() }}</p>
+  } @else {
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th>Imagen</th>
+          <th>Código</th>
+          <th>Nombre</th>
+          <th>Precio</th>
+          <th>Stock</th>
+          <th><span class="sr-only">Acciones</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (articulo of articulos(); track articulo.id) {
+          <tr>
+            <td>
+              @if (articulo.imagenUrl) {
+                <img
+                  [src]="articulo.imagenUrl"
+                  [alt]="articulo.nombre"
+                  class="size-10 rounded-md object-cover"
+                />
+              } @else {
+                <div class="size-10 rounded-md bg-zinc-100"></div>
+              }
+            </td>
+            <td class="text-zinc-600">{{ articulo.codigo }}</td>
+            <td class="font-medium">{{ articulo.nombre }}</td>
+            <td>{{ articulo.precio | currency }}</td>
+            <td>{{ stockTotal(articulo) }}</td>
+            <td>
+              <div class="flex justify-end gap-2">
+                <button
+                  type="button"
+                  class="btn btn-secundario btn-chico"
+                  (click)="abrirExistencias(articulo)"
+                >
+                  Stock
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-secundario btn-chico"
+                  (click)="abrirFormulario(articulo)"
+                >
+                  Editar
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-secundario btn-chico text-red-600"
+                  (click)="desactivar(articulo)"
+                >
+                  Desactivar
+                </button>
+              </div>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="6" class="text-center text-zinc-500">Todavía no hay artículos.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</div>

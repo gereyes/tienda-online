@@ -1,0 +1,52 @@
+<div class="flex items-center justify-between gap-4">
+  <h1 class="text-2xl font-semibold">Tiendas</h1>
+  <button type="button" class="btn btn-primario" (click)="abrirFormulario()">Nueva tienda</button>
+</div>
+
+<div class="tarjeta mt-6 overflow-x-auto">
+  @if (cargando()) {
+    <p class="p-6 text-sm text-zinc-500">Cargando...</p>
+  } @else if (error()) {
+    <p class="p-6 text-sm text-red-700">{{ error() }}</p>
+  } @else {
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th>Sucursal</th>
+          <th>Dirección</th>
+          <th><span class="sr-only">Acciones</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (tienda of tiendas(); track tienda.id) {
+          <tr>
+            <td class="font-medium">{{ tienda.sucursal }}</td>
+            <td class="text-zinc-600">{{ tienda.direccion }}</td>
+            <td>
+              <div class="flex justify-end gap-2">
+                <button
+                  type="button"
+                  class="btn btn-secundario btn-chico"
+                  (click)="abrirFormulario(tienda)"
+                >
+                  Editar
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-secundario btn-chico text-red-600"
+                  (click)="desactivar(tienda)"
+                >
+                  Desactivar
+                </button>
+              </div>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="3" class="text-center text-zinc-500">Todavía no hay tiendas.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</div>

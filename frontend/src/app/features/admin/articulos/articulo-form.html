@@ -1,0 +1,59 @@
+<div class="tarjeta max-h-[90vh] overflow-y-auto p-6">
+  <h2 id="titulo-modal" class="text-lg font-semibold">
+    {{ articulo ? 'Editar artículo' : 'Nuevo artículo' }}
+  </h2>
+
+  <form class="mt-4 space-y-4" [formGroup]="form" (ngSubmit)="guardar()">
+    <div>
+      <label class="etiqueta" for="codigo">Código</label>
+      <input id="codigo" type="text" class="campo" formControlName="codigo" />
+      <app-error-campo [control]="form.controls.codigo" />
+    </div>
+    <div>
+      <label class="etiqueta" for="nombre">Nombre</label>
+      <input id="nombre" type="text" class="campo" formControlName="nombre" />
+      <app-error-campo [control]="form.controls.nombre" />
+    </div>
+    <div>
+      <label class="etiqueta" for="descripcion">Descripción</label>
+      <textarea id="descripcion" class="campo" formControlName="descripcion"></textarea>
+      <app-error-campo [control]="form.controls.descripcion" />
+    </div>
+    <div>
+      <label class="etiqueta" for="precio">Precio</label>
+      <input
+        id="precio"
+        type="number"
+        step="0.01"
+        min="0.01"
+        class="campo"
+        formControlName="precio"
+      />
+      <app-error-campo [control]="form.controls.precio" />
+    </div>
+    <div>
+      <label class="etiqueta" for="imagen">Imagen (JPG, PNG o WebP, máximo 2 MB)</label>
+      @if (vistaPrevia()) {
+        <img
+          [src]="vistaPrevia()"
+          alt="Vista previa"
+          class="mb-3 h-32 rounded-md border border-zinc-200 object-contain"
+        />
+      }
+      <input
+        id="imagen"
+        type="file"
+        accept="image/jpeg,image/png,image/webp"
+        class="campo-archivo"
+        (change)="elegirImagen($event)"
+      />
+    </div>
+    @if (error()) {
+      <p class="alerta" role="alert">{{ error() }}</p>
+    }
+    <div class="flex justify-end gap-2">
+      <button type="button" class="btn btn-secundario" (click)="modal.close()">Cancelar</button>
+      <button type="submit" class="btn btn-primario" [disabled]="guardando()">Guardar</button>
+    </div>
+  </form>
+</div>

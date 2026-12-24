@@ -1,0 +1,42 @@
+<h1 class="text-2xl font-semibold">Mi cuenta</h1>
+<p class="mt-1 text-sm text-zinc-500">{{ email() }}</p>
+
+<form class="tarjeta mt-6 max-w-md space-y-4 p-6" [formGroup]="form" (ngSubmit)="guardar()">
+  <div>
+    <label class="etiqueta" for="nombre">Nombre</label>
+    <input
+      id="nombre"
+      type="text"
+      class="campo"
+      formControlName="nombre"
+      autocomplete="given-name"
+    />
+    <app-error-campo [control]="form.controls.nombre" />
+  </div>
+  <div>
+    <label class="etiqueta" for="apellidos">Apellidos</label>
+    <input
+      id="apellidos"
+      type="text"
+      class="campo"
+      formControlName="apellidos"
+      autocomplete="family-name"
+    />
+    <app-error-campo [control]="form.controls.apellidos" />
+  </div>
+  <div>
+    <label class="etiqueta" for="direccion">Dirección</label>
+    <input
+      id="direccion"
+      type="text"
+      class="campo"
+      formControlName="direccion"
+      autocomplete="street-address"
+    />
+    <app-error-campo [control]="form.controls.direccion" />
+  </div>
+  @if (error()) {
+    <p class="alerta" role="alert">{{ error() }}</p>
+  }
+  <button type="submit" class="btn btn-primario" [disabled]="guardando()">Guardar</button>
+</form>

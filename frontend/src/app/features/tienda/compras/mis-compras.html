@@ -1,0 +1,9 @@
+<h1 class="mb-6 text-2xl font-semibold">Mis compras</h1>
+
+@if (cargando()) {
+  <p class="text-sm text-zinc-500">Cargando...</p>
+} @else if (error()) {
+  <p class="alerta" role="alert">{{ error() }}</p>
+} @else {
+  <app-lista-compras [compras]="compras()" />
+}

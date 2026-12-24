@@ -1,0 +1,48 @@
+<header class="border-b border-zinc-200 bg-white">
+  <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
+    <a routerLink="/" class="font-semibold">Tienda Online</a>
+    <nav class="flex gap-1 text-sm font-medium">
+      <a
+        routerLink="/carrito"
+        routerLinkActive="bg-zinc-100 text-zinc-900"
+        class="rounded-md px-3 py-1.5 text-zinc-500 hover:text-zinc-900"
+        >Carrito ({{ carrito.piezas() }})</a
+      >
+      @if (auth.esCliente()) {
+        <a
+          routerLink="/mis-compras"
+          routerLinkActive="bg-zinc-100 text-zinc-900"
+          class="rounded-md px-3 py-1.5 text-zinc-500 hover:text-zinc-900"
+          >Mis compras</a
+        >
+        <a
+          routerLink="/mi-cuenta"
+          routerLinkActive="bg-zinc-100 text-zinc-900"
+          class="rounded-md px-3 py-1.5 text-zinc-500 hover:text-zinc-900"
+          >Mi cuenta</a
+        >
+      }
+      @if (auth.esAdmin()) {
+        <a
+          routerLink="/admin"
+          routerLinkActive="bg-zinc-100 text-zinc-900"
+          class="rounded-md px-3 py-1.5 text-zinc-500 hover:text-zinc-900"
+          >Administrar</a
+        >
+      }
+    </nav>
+    <div class="ml-auto flex items-center gap-2 text-sm">
+      @if (auth.sesion(); as sesion) {
+        <span class="hidden text-zinc-500 sm:inline">{{ sesion.email }}</span>
+        <button type="button" class="btn btn-secundario btn-chico" (click)="salir()">Salir</button>
+      } @else {
+        <a routerLink="/login" class="btn btn-primario btn-chico">Iniciar sesión</a>
+        <a routerLink="/registro" class="btn btn-secundario btn-chico">Crear cuenta</a>
+      }
+    </div>
+  </div>
+</header>
+
+<main class="mx-auto max-w-6xl px-4 py-8">
+  <router-outlet />
+</main>

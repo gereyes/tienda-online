@@ -1,0 +1,90 @@
+<h1 class="text-2xl font-semibold">Carrito</h1>
+
+@if (carrito.articulos().length === 0) {
+  <div class="tarjeta mt-6 p-8 text-center">
+    <p class="text-zinc-500">Tu carrito está vacío.</p>
+    <a routerLink="/" class="btn btn-primario mt-4">Ver catálogo</a>
+  </div>
+} @else {
+  <div class="mt-6 grid items-start gap-6 lg:grid-cols-3">
+    <ul class="tarjeta divide-y divide-zinc-100 lg:col-span-2">
+      @for (articulo of carrito.articulos(); track articulo.articuloId + '-' + articulo.tiendaId) {
+        <li class="flex flex-wrap items-center gap-4 p-4">
+          @if (articulo.imagenUrl) {
+            <img
+              [src]="articulo.imagenUrl"
+              [alt]="articulo.nombre"
+              class="size-16 rounded-md object-contain"
+            />
+          } @else {
+            <div class="size-16 rounded-md bg-zinc-100"></div>
+          }
+          <div class="min-w-32 flex-1">
+            <p class="font-medium">{{ articulo.nombre }}</p>
+            <p class="text-sm text-zinc-500">
+              {{ articulo.sucursal }} · {{ articulo.precio | currency }}
+            </p>
+            @if (articulo.stock === 0) {
+              <p class="text-xs text-red-600">Ya no está disponible. Quítalo para continuar.</p>
+            } @else if (articulo.cantidad > articulo.stock) {
+              <p class="text-xs text-red-600">Solo quedan {{ articulo.stock }}.</p>
+            }
+          </div>
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              class="btn btn-secundario btn-chico"
+              aria-label="Quitar una pieza"
+              [disabled]="articulo.cantidad === 1"
+              (click)="carrito.cambiarCantidad(articulo, articulo.cantidad - 1)"
+            >
+              -
+            </button>
+            <span class="w-8 text-center text-sm">{{ articulo.cantidad }}</span>
+            <button
+              type="button"
+              class="btn btn-secundario btn-chico"
+              aria-label="Agregar una pieza"
+              [disabled]="articulo.cantidad >= articulo.stock"
+              (click)="carrito.cambiarCantidad(articulo, articulo.cantidad + 1)"
+            >
+              +
+            </button>
+          </div>
+          <p class="w-28 text-right font-medium">
+            {{ articulo.precio * articulo.cantidad | currency }}
+          </p>
+          <button
+            type="button"
+            class="btn btn-secundario btn-chico text-red-600"
+            (click)="carrito.quitar(articulo)"
+          >
+            Quitar
+          </button>
+        </li>
+      }
+    </ul>
+
+    <div class="tarjeta p-6">
+      <div class="flex justify-between text-lg font-semibold">
+        <span>Total</span>
+        <span>{{ carrito.total() | currency }}</span>
+      </div>
+      @if (error()) {
+        <p class="alerta mt-4" role="alert">{{ error() }}</p>
+      }
+      @if (auth.esAdmin()) {
+        <p class="mt-4 text-sm text-zinc-500">Entra con una cuenta de cliente para comprar.</p>
+      } @else {
+        <button
+          type="button"
+          class="btn btn-primario mt-4 w-full"
+          [disabled]="comprando() || faltaStock()"
+          (click)="comprar()"
+        >
+          {{ auth.sesion() ? 'Comprar' : 'Iniciar sesión para comprar' }}
+        </button>
+      }
+    </div>
+  </div>
+}

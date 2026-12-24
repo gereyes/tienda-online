@@ -1,0 +1,15 @@
+<div class="tarjeta max-h-[90vh] overflow-y-auto p-6">
+  <h2 id="titulo-modal" class="mb-4 text-lg font-semibold">Compras de {{ cliente.nombre }}</h2>
+
+  @if (cargando()) {
+    <p class="text-sm text-zinc-500">Cargando...</p>
+  } @else if (error()) {
+    <p class="alerta" role="alert">{{ error() }}</p>
+  } @else {
+    <app-lista-compras [compras]="compras()" />
+  }
+
+  <div class="mt-6 flex justify-end">
+    <button type="button" class="btn btn-secundario" (click)="modal.close()">Cerrar</button>
+  </div>
+</div>

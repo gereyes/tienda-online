@@ -5,6 +5,7 @@ import { AvisosService } from '../../../shared/avisos.service';
 import { ModalService } from '../../../shared/modal.service';
 import { Cliente, ClientesService } from './clientes.service';
 import { ClienteForm } from './cliente-form';
+import { ComprasCliente } from './compras-cliente';
 
 @Component({
   selector: 'app-clientes',
@@ -30,6 +31,10 @@ export class Clientes implements OnInit {
         this.cargar();
       }
     });
+  }
+
+  protected abrirCompras(cliente: Cliente): void {
+    this.modal.abrir(ComprasCliente, cliente);
   }
 
   protected desactivar(cliente: Cliente): void {

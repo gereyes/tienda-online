@@ -12,6 +12,7 @@ export class AuthService {
 
   readonly sesion = this._sesion.asReadonly();
   readonly esAdmin = computed(() => this._sesion()?.rol === 'Admin');
+  readonly esCliente = computed(() => this._sesion()?.rol === 'Cliente');
 
   login(datos: DatosLogin): Observable<Sesion> {
     return this.http

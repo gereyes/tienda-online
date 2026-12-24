@@ -1,12 +1,37 @@
 import { Routes } from '@angular/router';
-import { adminGuard, invitadoGuard } from './core/auth/auth.guard';
+import { adminGuard, clienteGuard, invitadoGuard } from './core/auth/auth.guard';
 
 export const routes: Routes = [
   {
     path: '',
-    pathMatch: 'full',
-    title: 'Tienda Online',
-    loadComponent: () => import('./features/inicio/inicio').then((m) => m.Inicio),
+    loadComponent: () => import('./features/tienda/tienda-layout').then((m) => m.TiendaLayout),
+    children: [
+      {
+        path: '',
+        pathMatch: 'full',
+        title: 'Tienda Online',
+        loadComponent: () => import('./features/tienda/catalogo/catalogo').then((m) => m.Catalogo),
+      },
+      {
+        path: 'carrito',
+        title: 'Carrito',
+        loadComponent: () => import('./features/tienda/carrito/carrito').then((m) => m.Carrito),
+      },
+      {
+        path: 'mis-compras',
+        title: 'Mis compras',
+        canActivate: [clienteGuard],
+        loadComponent: () =>
+          import('./features/tienda/compras/mis-compras').then((m) => m.MisCompras),
+      },
+      {
+        path: 'mi-cuenta',
+        title: 'Mi cuenta',
+        canActivate: [clienteGuard],
+        loadComponent: () =>
+          import('./features/tienda/mi-cuenta/mi-cuenta').then((m) => m.MiCuenta),
+      },
+    ],
   },
   {
     path: 'login',

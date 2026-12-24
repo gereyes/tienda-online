@@ -17,6 +17,21 @@ export const adminGuard: CanActivateFn = (route, state) => {
   return router.createUrlTree(['/login'], { queryParams: { volver: state.url } });
 };
 
+export const clienteGuard: CanActivateFn = (route, state) => {
+  const auth = inject(AuthService);
+  const router = inject(Router);
+
+  if (auth.esCliente()) {
+    return true;
+  }
+
+  if (auth.sesion()) {
+    return router.createUrlTree(['/']);
+  }
+
+  return router.createUrlTree(['/login'], { queryParams: { volver: state.url } });
+};
+
 // Quien ya inició sesión no necesita ver el login ni el registro.
 export const invitadoGuard: CanActivateFn = () => {
   const auth = inject(AuthService);

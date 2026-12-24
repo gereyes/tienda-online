@@ -4,7 +4,9 @@ using TiendaOnline.Api.Imagenes;
 using TiendaOnline.Api.Seguridad;
 using TiendaOnline.Business.Articulos;
 using TiendaOnline.Business.Auth;
+using TiendaOnline.Business.Catalogo;
 using TiendaOnline.Business.Clientes;
+using TiendaOnline.Business.Compras;
 using TiendaOnline.Business.Tiendas;
 using TiendaOnline.Data;
 using TiendaOnline.Data.Repositories;
@@ -15,6 +17,7 @@ var connectionString = builder.Configuration.GetConnectionString("TiendaOnline")
     ?? throw new InvalidOperationException("Falta la cadena de conexión 'TiendaOnline'.");
 
 builder.Services.AddDbContext<TiendaDbContext>(options => options.UseSqlServer(connectionString));
+builder.Services.AddSingleton(new ConexionSql(connectionString));
 
 builder.Services.AddScoped<IUsuarioRepository, UsuarioRepository>();
 builder.Services.AddScoped<IAuthService, AuthService>();
@@ -24,6 +27,9 @@ builder.Services.AddScoped<IArticuloRepository, ArticuloRepository>();
 builder.Services.AddScoped<IArticuloService, ArticuloService>();
 builder.Services.AddScoped<IClienteRepository, ClienteRepository>();
 builder.Services.AddScoped<IClienteService, ClienteService>();
+builder.Services.AddScoped<ICatalogoRepository, CatalogoRepository>();
+builder.Services.AddScoped<ICompraRepository, CompraRepository>();
+builder.Services.AddScoped<ICompraService, CompraService>();
 builder.Services.AddSingleton<IAlmacenDeImagenes, AlmacenDeImagenesEnDisco>();
 
 builder.Services.AddSeguridad(builder.Configuration);

@@ -1,4 +1,3 @@
-using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using TiendaOnline.Api.Seguridad;
@@ -15,7 +14,7 @@ public class MiCuentaController(IClienteService service) : ControllerBase
     [HttpGet]
     public async Task<ActionResult<ClienteResponse>> Obtener(CancellationToken cancellationToken)
     {
-        var cliente = await service.ObtenerAsync(ObtenerClienteId(), cancellationToken);
+        var cliente = await service.ObtenerAsync(User.ObtenerClienteId(), cancellationToken);
         if (cliente is null)
         {
             return NotFound();
@@ -27,18 +26,12 @@ public class MiCuentaController(IClienteService service) : ControllerBase
     [HttpPut]
     public async Task<IActionResult> Actualizar(ActualizarClienteRequest request, CancellationToken cancellationToken)
     {
-        var actualizado = await service.ActualizarAsync(ObtenerClienteId(), request, cancellationToken);
+        var actualizado = await service.ActualizarAsync(User.ObtenerClienteId(), request, cancellationToken);
         if (!actualizado)
         {
             return NotFound();
         }
 
         return NoContent();
-    }
-
-    // El Id sale del token, no de la URL: así nadie puede pedir los datos de otro cliente.
-    private int ObtenerClienteId()
-    {
-        return int.Parse(User.FindFirstValue(ClaimsPersonalizados.ClienteId)!);
     }
 }

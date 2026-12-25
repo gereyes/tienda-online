@@ -1,0 +1,6 @@
+.git
+frontend
+**/bin
+**/obj
+**/TestResults
+**/almacen

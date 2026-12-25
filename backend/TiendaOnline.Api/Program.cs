@@ -38,6 +38,11 @@ builder.Services.AddOpenApi(options => options.AddDocumentTransformer<BearerSecu
 
 var app = builder.Build();
 
+if (app.Configuration.GetValue<bool>("AplicarMigraciones"))
+{
+    await AplicarMigracionesAsync(app);
+}
+
 await CrearAdminInicialAsync(app);
 
 if (app.Environment.IsDevelopment())
@@ -54,6 +59,13 @@ app.UseAuthorization();
 app.MapControllers();
 
 app.Run();
+
+static async Task AplicarMigracionesAsync(WebApplication app)
+{
+    using var scope = app.Services.CreateScope();
+    var context = scope.ServiceProvider.GetRequiredService<TiendaDbContext>();
+    await context.Database.MigrateAsync();
+}
 
 static async Task CrearAdminInicialAsync(WebApplication app)
 {

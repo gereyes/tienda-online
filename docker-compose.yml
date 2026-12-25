@@ -1,0 +1,51 @@
+# Contraseñas solo para probar en tu computadora. Para publicarla, cámbialas con un archivo .env
+name: tienda-online
+
+services:
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: ${SA_PASSWORD:-TiendaOnline-2026}
+    volumes:
+      - datos:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", '/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P "$$MSSQL_SA_PASSWORD" -Q "SELECT 1"']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      ConnectionStrings__TiendaOnline: "Server=db;Database=TiendaOnline;User Id=sa;Password=${SA_PASSWORD:-TiendaOnline-2026};TrustServerCertificate=True"
+      Jwt__Clave: ${JWT_CLAVE:-clave-local-de-tienda-online-solo-para-pruebas}
+      AdminInicial__Email: ${ADMIN_EMAIL:-admin@tienda.com}
+      AdminInicial__Password: ${ADMIN_PASSWORD:-Admin-2026}
+      AplicarMigraciones: "true"
+      # Toma la IP real del visitante de los encabezados que manda nginx
+      ASPNETCORE_FORWARDEDHEADERS_ENABLED: "true"
+    volumes:
+      - imagenes:/app/almacen
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    build: frontend
+    ports:
+      - "127.0.0.1:8080:80"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/api/catalogo"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    depends_on:
+      - api
+
+volumes:
+  datos:
+  imagenes:
